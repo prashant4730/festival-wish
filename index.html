@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2025</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    background: black;
+}
+
+/* Particle Background */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+/* Center Content */
+.container {
+    text-align: center;
+    padding-top: 50px;
+    color: white;
+}
+
+/* New Year Text Aesthetic */
+.title {
+    font-size: 45px;
+    font-weight: 700;
+    text-shadow: 0 0 15px #ff00ff, 0 0 25px #00ffff;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff00aa; }
+    to { text-shadow: 0 0 25px #00eaff; }
+}
+
+/* Camera Frame */
+#cam {
+    margin-top: 30px;
+    width: 320px;
+    height: 260px;
+    border-radius: 20px;
+    border: 3px solid #00eaff;
+    box-shadow: 0 0 20px #00eaff;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Particle Background -->
+<canvas id="particles"></canvas>
+
+<div class="container">
+    <div class="title">🎉✨ Happy New Year 2025 ✨🎉</div>
+    <video id="cam" autoplay></video>
+</div>
+
+<script>
+// Camera Access
+navigator.mediaDevices.getUserMedia({ video: true })
+  .then(stream => {
+    document.getElementById("cam").srcObject = stream;
+  })
+  .catch(err => {
+    alert("Camera permission denied!");
+  });
+
+// Particles Animation
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for (let i = 0; i < 120; i++) {
+    particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 3,
+        speedX: (Math.random() - 0.5) * 1,
+        speedY: (Math.random() - 0.5) * 1
+    });
+}
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+        p.x += p.speedX;
+        p.y += p.speedY;
+
+        if (p.x < 0 || p.x > canvas.width) p.speedX *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.speedY *= -1;
+
+        ctx.fillStyle = "#00eaff";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+    });
+
+    requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
